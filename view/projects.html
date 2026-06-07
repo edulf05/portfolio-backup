@@ -1,30 +1,27 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="bg-gray-950 text-gray-100 font-sans">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Projeto — Detalhes</title>
+  <title>Detalhes do Projeto - Portfólio</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="stylesheet" href="../css/main.css">
-  <style>
-    /* ajustes locais para a página de detalhe */
-    .detail-wrap{ max-width:1100px; margin:56px auto;padding:24px; }
-    .back-fixed{ position:fixed; left:18px; top:18px; z-index:2200; }
-    .project-detail{ display:grid; grid-template-columns: 1fr 380px; gap:18px; align-items:start; }
-    .detail-media{ width:100%; border-radius:12px; overflow:hidden; background:#061023; }
-    .detail-meta h1{ margin:0 0 6px 0; font-size:1.8rem; }
-    .detail-meta .muted{ margin-top:8px; }
-    @media (max-width:900px){ .project-detail{ grid-template-columns:1fr; } }
-  </style>
 </head>
 <body>
-  <a href="home.html" class="btn back-fixed" title="Voltar">← Voltar</a>
+  <header class="max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
+    <a href="home.html" class="text-sm text-gray-400 hover:text-cyan-400">← Voltar</a>
+    <span class="font-bold tracking-wider text-cyan-400">DEV.PORTFOLIO</span>
+  </header>
 
-  <main class="container">
-    <section class="section">
-      <div class="detail-wrap">
-        <div id="project-detail" class="project-detail">
-          <!-- media e meta injetados via JS -->
-        </div>
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <section id="project-hero" class="text-center max-w-3xl mx-auto space-y-4">
+      <h1 id="project-title" class="text-4xl md:text-5xl font-extrabold">Carregando...</h1>
+      <p id="project-sub" class="text-lg text-gray-400"></p>
+    </section>
+
+    <section class="w-full">
+      <div class="relative mx-auto max-w-5xl rounded-2xl border border-gray-800 bg-gray-900 p-4">
+        <div id="project-detail" class="project-detail"></div>
       </div>
     </section>
   </main>
