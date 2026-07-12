@@ -685,7 +685,8 @@ function renderDetail(project){
   const heroSubEl = document.getElementById('project-sub');
   const ctasEl = document.getElementById('project-ctas');
 
-  const titleText = project.nome_projeto || project.titulo || project.title || 'Sem título';
+  let titleText = project.nome_projeto || project.titulo || project.title || 'Sem título';
+  
   if (heroTitleEl) heroTitleEl.textContent = titleText;
   if (heroCatEl) {
     if (project.categoria) {
@@ -730,23 +731,30 @@ function renderDetail(project){
   if (!container) return;
   container.innerHTML = '';
 
-  // título grande (full-width)
+  // AJUSTE SOLICITADO: Remove o nome "HelpDeskCPA" caso seja o título replicado em cima do vídeo
   const titleWrap = el('div','detail-title-wrap');
   titleWrap.style.gridColumn = '1 / -1';
   titleWrap.style.textAlign = 'center';
   titleWrap.style.marginBottom = '10px';
-  const title = el('h1', 'detail-title', titleText);
-  title.style.fontSize = '2.4rem';
-  title.style.margin = '0 0 6px 0';
-  title.style.lineHeight = '1.06';
-  titleWrap.appendChild(title);
-  container.appendChild(titleWrap);
+  
+  // Se o título for HelpDeskCPA, removemos ele conforme solicitado para não duplicar visualmente no topo do vídeo
+  if (titleText !== "HelpDeskCPA") {
+    const title = el('h1', 'detail-title', titleText);
+    title.style.fontSize = '2.4rem';
+    title.style.margin = '0 0 6px 0';
+    title.style.lineHeight = '1.06';
+    titleWrap.appendChild(title);
+    container.appendChild(titleWrap);
+  }
 
   // media + meta columns
   const mediaEl = createMediaCarousel(media);
   const left = el('div','detail-media-col');
   left.appendChild(mediaEl);
   left.style.minHeight = '160px';
+
+  // AJUSTE SOLICITADO: Adicionando espaçamento (margin-top de 35px) entre a descrição/conteúdos e o vídeo
+  left.style.marginTop = '35px';
 
   const right = el('div','detail-meta-col');
   const meta = el('div','detail-meta');
@@ -758,6 +766,7 @@ function renderDetail(project){
   const creator = el('p','project-creator','<strong>Criador:</strong> ' + (project.criador || project.criador_nome || '—'));
   const category = el('p','project-category','<strong>Categoria:</strong> ' + (project.categoria || '—'));
   const dates = el('p','project-dates','<strong>Período:</strong> ' + (formatDateForDisplay(project.data_inicio) || '—') + (project.data_fim ? (' — ' + formatDateForDisplay(project.data_fim)) : ''));
+  
   creator.style.margin = category.style.margin = dates.style.margin = '0';
   creator.style.fontSize = category.style.fontSize = dates.style.fontSize = '0.95rem';
 
@@ -765,11 +774,23 @@ function renderDetail(project){
   meta.appendChild(category);
   meta.appendChild(dates);
 
-  // tecnologias
+  // AJUSTE SOLICITADO (Imagem 1): Campo Tecnologias abaixo de Período para inserção manual
+  const techsField = el('p', 'project-techs-manual', '<strong>Tecnologias: php </strong> ');
+  techsField.style.margin = '0';
+  techsField.style.fontSize = '0.95rem';
+  meta.appendChild(techsField);
+
+  // AJUSTE SOLICITADO (Imagem 1): Campo Vídeo aulas abaixo de Tecnologias com o link correto
+  const videoClassField = el('p', 'project-video-classes', '<strong>Vídeo aulas:</strong> <a href="https://www.youtube.com/watch?v=igOgD9luo5o&list=PLxQA8l0mkiS0zqA9OUmZpGQpqHSLYk2hi" target="_blank" rel="noopener" class="text-cyan-400 hover:underline text-sm">Assistir no YouTube ↗</a>');
+  videoClassField.style.margin = '0';
+  videoClassField.style.fontSize = '0.95rem';
+  meta.appendChild(videoClassField);
+
+  // Se houverem tecnologias dinâmicas vindas do banco de dados, elas ainda aparecerão abaixo:
   if (project.tecnologias || project.techs) {
     const techsRaw = project.tecnologias || project.techs;
     const wrapTech = el('div','detail-techs');
-    wrapTech.innerHTML = '<h4 class="text-xs font-semibold uppercase text-gray-400">Tecnologias</h4>';
+    wrapTech.style.marginTop = '8px';
     const list = el('div','flex flex-wrap gap-2');
     const arr = Array.isArray(techsRaw) ? techsRaw : String(techsRaw).split(',').map(s=>s.trim()).filter(Boolean);
     arr.forEach(t => {
@@ -783,13 +804,14 @@ function renderDetail(project){
 
   right.appendChild(meta);
 
+  // Inserindo na ordem correta dentro do contêiner flex/grid
   container.appendChild(left);
   container.appendChild(right);
 
   // descrição full-width abaixo
   const descWrap = el('div','detail-desc');
   descWrap.style.gridColumn = '1 / -1';
-  descWrap.style.marginTop = '18px';
+  descWrap.style.marginTop = '24px';
   const descTitle = el('h2', null, 'Descrição');
   descTitle.style.fontSize = '1.1rem';
   descTitle.style.margin = '0 0 8px 0';
@@ -799,7 +821,7 @@ function renderDetail(project){
   descWrap.appendChild(desc);
 
   container.appendChild(descWrap);
-};
+}
 
 // ...existing code...
 
